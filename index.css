@@ -1,0 +1,654 @@
+/* 
+   A0 Poster Settings:
+   A0 landscape is 1189mm x 841mm. 
+   Tea Plantation Theme
+*/
+
+:root {
+    /* Tea Plantation Color Palette */
+    --primary-green: #2d5016;
+    --primary-green-dark: #1e3a0e;
+    --secondary-brown: #5c3a1e;
+    --accent-gold: #c8973e;
+    --accent-gold-light: #e8c97a;
+    --text-main: #1d1d1d;
+    --text-muted: #3d3d3d;
+    --background: #f5f2ec;
+    --white: #ffffff;
+    --cream: #faf7f2;
+    --sage-light: #f0f4ec;
+    --parchment: #fdf8f0;
+    --brown-light: #f5efe8;
+
+    /* Typography */
+    --font-heading: 'Roboto Slab', serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Spacing & Sizes (Scaled for A0 print) */
+    --poster-width: 1189mm;
+    --poster-height: 841mm;
+    --padding-outer: 20mm;
+    --gap-columns: 15mm;
+    --gap-rows: 10mm;
+    --border-radius: 5mm;
+    --box-shadow: 0 2mm 6mm rgba(0, 0, 0, 0.06);
+}
+
+@page {
+    size: A0 landscape;
+    margin: 0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background-color: var(--background);
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--background);
+    color: var(--text-main);
+    line-height: 1.5;
+    width: var(--poster-width);
+    height: var(--poster-height);
+    margin: 0 auto;
+    overflow: auto;
+    transform-origin: top left;
+    transform: scale(var(--scale-factor, 1));
+}
+
+/* ======================
+   POSTER CONTAINER
+   ====================== */
+.poster-container {
+    background-color: var(--cream);
+    width: 100%;
+    height: 100%;
+    padding: var(--padding-outer);
+    display: flex;
+    flex-direction: column;
+    /* Subtle tea leaf pattern overlay via gradient */
+    background-image:
+        radial-gradient(ellipse at 10% 90%, rgba(45, 80, 22, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 10%, rgba(92, 58, 30, 0.03) 0%, transparent 50%);
+}
+
+/* ======================
+   HEADER SECTION
+   ====================== */
+.poster-header {
+    background: linear-gradient(135deg, var(--primary-green-dark) 0%, var(--primary-green) 40%, #3a6b1e 100%);
+    color: var(--white);
+    padding: 18mm 20mm;
+    border-radius: var(--border-radius);
+    margin-bottom: var(--gap-rows);
+    box-shadow: 0 3mm 8mm rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12mm;
+    position: relative;
+}
+
+/* Decorative gold accent line at bottom of header */
+.poster-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3mm;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light), var(--accent-gold));
+}
+
+.header-left,
+.header-right {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-logo {
+    width: 70mm;
+    height: 70mm;
+    object-fit: contain;
+    border-radius: 3mm;
+    background: transparent;
+    padding: 2mm;
+    filter: drop-shadow(0 1mm 2mm rgba(0, 0, 0, 0.2));
+}
+
+.header-center {
+    flex: 1;
+    text-align: center;
+}
+
+.poster-title {
+    font-family: var(--font-heading);
+    font-size: 20mm;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 3mm;
+    text-shadow: 0 2mm 4mm rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.5mm;
+}
+
+.poster-subtitle {
+    font-size: 9mm;
+    font-weight: 400;
+    color: var(--accent-gold-light);
+    margin-bottom: 4mm;
+    letter-spacing: 0.8mm;
+    text-transform: uppercase;
+}
+
+.poster-authors {
+    font-size: 7.5mm;
+    margin-bottom: 3mm;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.author {
+    white-space: nowrap;
+}
+
+.author em {
+    font-style: normal;
+    font-size: 6.5mm;
+    opacity: 0.7;
+    margin-left: 1.5mm;
+}
+
+.author-divider {
+    margin: 0 2mm;
+    opacity: 0.4;
+}
+
+.poster-department {
+    font-size: 7.5mm;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 1mm;
+}
+
+.poster-institution {
+    font-size: 7mm;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ======================
+   MAIN GRID LAYOUT
+   ====================== */
+.poster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: var(--gap-columns);
+    flex: 1;
+}
+
+/* ======================
+   COLUMNS
+   ====================== */
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-rows);
+}
+
+/* ======================
+   SECTIONS
+   ====================== */
+.poster-section {
+    background: var(--white);
+    padding: 12mm;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    border: 0.5px solid rgba(45, 80, 22, 0.1);
+    flex: 0 1 auto;
+}
+
+.section-accent-gold {
+    border-top: 4mm solid var(--accent-gold);
+    background: var(--parchment);
+}
+
+.section-accent-brown {
+    border-left: 4mm solid var(--secondary-brown);
+    background: var(--brown-light);
+}
+
+.conclusion-section {
+    border-top: 4mm solid var(--primary-green);
+    background: var(--sage-light);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    color: var(--primary-green);
+    font-size: 14mm;
+    border-bottom: 1.5mm solid var(--accent-gold);
+    padding-bottom: 4mm;
+    margin-bottom: 8mm;
+    text-transform: uppercase;
+    letter-spacing: 0.5mm;
+}
+
+.section-content {
+    font-size: 9mm;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.text-large {
+    font-size: 9.5mm;
+    line-height: 1.55;
+}
+
+.section-content p {
+    margin-bottom: 5mm;
+}
+
+.subsection-title {
+    font-family: var(--font-heading);
+    font-size: 11mm;
+    color: var(--secondary-brown);
+    margin-top: 6mm;
+    margin-bottom: 5mm;
+    padding-bottom: 2mm;
+    border-bottom: 0.8mm dashed var(--accent-gold-light);
+}
+
+.subsection-title:first-child {
+    margin-top: 0;
+}
+
+/* ======================
+   KEY METRICS (Abstract)
+   ====================== */
+.key-metrics {
+    display: flex;
+    gap: 6mm;
+    margin-top: 6mm;
+}
+
+.metric {
+    flex: 1;
+    background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+    color: var(--white);
+    padding: 6mm 4mm;
+    border-radius: 3mm;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+}
+
+.metric-value {
+    font-family: var(--font-heading);
+    font-size: 14mm;
+    font-weight: 700;
+}
+
+.metric-label {
+    font-size: 6.5mm;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+/* ======================
+   PROBLEM ITEMS
+   ====================== */
+.problem-item {
+    margin-bottom: 6mm;
+    padding: 5mm 6mm;
+    background: rgba(92, 58, 30, 0.04);
+    border-radius: 3mm;
+    border-left: 2.5mm solid var(--accent-gold);
+}
+
+.problem-item:last-child {
+    margin-bottom: 0;
+}
+
+.problem-item h4 {
+    font-size: 10mm;
+    color: var(--secondary-brown);
+    margin-bottom: 2mm;
+    font-weight: 700;
+}
+
+.problem-item p {
+    margin-bottom: 0;
+    font-size: 8.5mm;
+}
+
+/* ======================
+   LITERATURE REVIEW
+   ====================== */
+.lit-entry {
+    display: flex;
+    gap: 5mm;
+    margin-bottom: 6mm;
+    padding-bottom: 6mm;
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+    align-items: flex-start;
+}
+
+.lit-entry:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.lit-year {
+    font-family: var(--font-heading);
+    font-size: 9mm;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--primary-green);
+    padding: 2mm 3.5mm;
+    border-radius: 2.5mm;
+    flex-shrink: 0;
+    line-height: 1.3;
+}
+
+.lit-entry strong {
+    display: block;
+    font-size: 9mm;
+    color: var(--secondary-brown);
+    margin-bottom: 1.5mm;
+}
+
+.lit-entry p {
+    font-size: 8mm;
+    margin-bottom: 0;
+    line-height: 1.45;
+}
+
+/* ======================
+   CRITERIA TABLE
+   ====================== */
+.criteria-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5mm;
+}
+
+.criteria-table thead th {
+    background: var(--primary-green);
+    color: var(--white);
+    padding: 4mm 5mm;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 9mm;
+    font-weight: 600;
+}
+
+.criteria-table thead th:first-child {
+    border-radius: 3mm 0 0 0;
+}
+
+.criteria-table thead th:last-child {
+    border-radius: 0 3mm 0 0;
+}
+
+.criteria-table tbody td {
+    padding: 4mm 5mm;
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+    vertical-align: middle;
+}
+
+.criteria-table tbody tr:nth-child(even) {
+    background: rgba(45, 80, 22, 0.03);
+}
+
+.criteria-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.priority-critical {
+    background: #c0392b;
+    color: white;
+    padding: 1.5mm 4mm;
+    border-radius: 2mm;
+    font-size: 7mm;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.priority-high {
+    background: var(--accent-gold);
+    color: white;
+    padding: 1.5mm 4mm;
+    border-radius: 2mm;
+    font-size: 7mm;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.priority-medium {
+    background: #6a9f3a;
+    color: white;
+    padding: 1.5mm 4mm;
+    border-radius: 2mm;
+    font-size: 7mm;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* ======================
+   PROTOTYPE IMAGE
+   ====================== */
+.prototype-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.central-figure {
+    text-align: center;
+}
+
+.prototype-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 3mm;
+    margin-bottom: 4mm;
+    box-shadow: 0 2mm 6mm rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.central-figure figcaption {
+    font-size: 8mm;
+    font-style: italic;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* ======================
+   RESULTS
+   ====================== */
+.result-item {
+    padding: 5mm 6mm;
+    margin-bottom: 5mm;
+    border-radius: 3mm;
+    border-left: 3mm solid;
+}
+
+.result-item:last-child {
+    margin-bottom: 0;
+}
+
+.result-success {
+    border-color: var(--primary-green);
+    background: rgba(45, 80, 22, 0.05);
+}
+
+.result-warning {
+    border-color: var(--accent-gold);
+    background: rgba(200, 151, 62, 0.08);
+}
+
+.result-item h4 {
+    font-size: 10mm;
+    color: var(--primary-green);
+    margin-bottom: 2mm;
+    font-weight: 700;
+}
+
+.result-warning h4 {
+    color: #a07020;
+}
+
+.result-item p {
+    font-size: 8.5mm;
+    margin-bottom: 0;
+}
+
+/* ======================
+   DESIGN SOLUTION
+   ====================== */
+.component-list {
+    margin-left: 10mm;
+    margin-bottom: 4mm;
+}
+
+.component-list li {
+    margin-bottom: 5mm;
+    font-size: 9mm;
+    line-height: 1.5;
+}
+
+.component-list li strong {
+    color: var(--primary-green);
+}
+
+/* Grade Cards */
+.grade-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+    margin-top: 4mm;
+}
+
+.grade-card {
+    padding: 5mm;
+    border-radius: 3mm;
+    text-align: center;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5mm;
+}
+
+.grade-label {
+    font-family: var(--font-heading);
+    font-size: 8mm;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
+.grade-name {
+    font-size: 8.5mm;
+    font-weight: 600;
+}
+
+.grade-a {
+    background: linear-gradient(135deg, #b8860b, #daa520);
+}
+
+.grade-b {
+    background: linear-gradient(135deg, #b5651d, #cd853f);
+}
+
+.grade-c {
+    background: linear-gradient(135deg, #6b3a1f, #8b4513);
+}
+
+.grade-d {
+    background: linear-gradient(135deg, #666, #888);
+}
+
+/* ======================
+   FLOWCHART
+   ====================== */
+.flowchart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    padding: 6mm;
+    border-radius: 3mm;
+}
+
+.mermaid {
+    width: 100%;
+}
+
+.mermaid svg {
+    max-width: 100%;
+    height: auto;
+    font-size: 28px !important;
+}
+
+/* ======================
+   CONCLUSION
+   ====================== */
+.conclusion-list {
+    margin-left: 12mm;
+    margin-bottom: 4mm;
+}
+
+.conclusion-list li {
+    margin-bottom: 4mm;
+    font-size: 9mm;
+    line-height: 1.5;
+}
+
+.future-list {
+    margin-left: 12mm;
+}
+
+.future-list li {
+    margin-bottom: 3mm;
+    font-size: 8.5mm;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+/* ======================
+   CODE INLINE
+   ====================== */
+code {
+    background: var(--sage-light);
+    padding: 1mm 3mm;
+    border-radius: 2mm;
+    font-family: monospace;
+    color: var(--secondary-brown);
+    font-size: 0.9em;
+}
+
+/* ======================
+   PRINT RULES
+   ====================== */
+@media print {
+    body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        background: white;
+        transform: none !important;
+    }
+
+    .poster-container {
+        box-shadow: none;
+    }
+}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tea Color Separator Machine - Academic Poster</title>
+    <link rel="stylesheet" href="index.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Slab:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</head>
+
+<body>
+    <div class="poster-container">
+        <!-- Header Section -->
+        <header class="poster-header">
+            <div class="header-left">
+                <img src="images/UniversityLogo-removebg-preview.png" alt="University of Ruhuna Logo"
+                    class="header-logo">
+            </div>
+            <div class="header-center">
+                <h1 class="poster-title">Tea Color Separator Machine</h1>
+                <p class="poster-subtitle">Automated Optical Sorting | Quality Grading | Prototype Design</p>
+                <div class="poster-authors">
+                    <span class="author">Hathurusinghe H.A.P.J <em>EG/2021/4545</em></span>
+                    <span class="author-divider">|</span>
+                    <span class="author">Karunarathna K.W.T.D <em>EG/2021/4891</em></span>
+                    <span class="author-divider">|</span>
+                    <span class="author">Kavindi E.H.S. <em>EG/2020/4017</em></span>
+                    <span class="author-divider">|</span>
+                    <span class="author">Epaladeniya J.H.A.D.C <em>EG/2021/4504</em></span>
+                </div>
+                <p class="poster-department">Department of Electrical and Information Engineering</p>
+                <p class="poster-institution">Faculty of Engineering, University of Ruhuna, 2026</p>
+            </div>
+            <div class="header-right">
+                <img src="images/FacultyLogo-removebg-preview.png" alt="Faculty of Engineering Logo"
+                    class="header-logo">
+            </div>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <main class="poster-grid">
+            <!-- Left Column -->
+            <div class="column">
+                <section class="poster-section section-accent-gold">
+                    <h3 class="section-title">Abstract</h3>
+                    <div class="section-content text-large">
+                        <p>This project presents the design and prototyping of a Tea Color Separator Machine that
+                            leverages optical sensing and machine vision to automate the grading of tea leaves by color.
+                            Tea color is a critical quality indicator -- affecting price, flavor, and market
+                            classification.</p>
+                        <p>The proposed system employs a conveyor-based sorting mechanism integrated with RGB color
+                            sensors and a microcontroller-driven air-jet ejection system. The prototype was validated
+                            against manually graded tea samples, achieving a classification accuracy of over
+                            <strong>90%</strong>.
+                        </p>
+                        <div class="key-metrics">
+                            <div class="metric">
+                                <span class="metric-value">90%+</span>
+                                <span class="metric-label">Classification Accuracy</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">3x</span>
+                                <span class="metric-label">Faster Than Manual</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">4</span>
+                                <span class="metric-label">Color Grades</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="poster-section section-accent-brown">
+                    <h3 class="section-title">Problem Statement</h3>
+                    <div class="section-content text-large">
+                        <div class="problem-item">
+                            <h4>Manual Inconsistency</h4>
+                            <p>Human graders produce variable results due to fatigue, subjectivity, and lighting
+                                conditions -- creating batch-to-batch quality gaps.</p>
+                        </div>
+                        <div class="problem-item">
+                            <h4>Speed Bottleneck</h4>
+                            <p>Manual sorting cannot keep pace with high-volume factory output, causing production
+                                delays and cost overruns.</p>
+                        </div>
+                        <div class="problem-item">
+                            <h4>High Labor Cost</h4>
+                            <p>Skilled tea graders are expensive and increasingly scarce, raising operational costs
+                                for producers.</p>
+                        </div>
+                        <div class="problem-item">
+                            <h4>Market Devaluation</h4>
+                            <p>Inconsistent grading leads to mixed-quality batches being sold below potential value,
+                                reducing producer profitability.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="poster-section">
+                    <h3 class="section-title">Literature Review</h3>
+                    <div class="section-content">
+                        <div class="lit-entry">
+                            <span class="lit-year">2019</span>
+                            <div>
+                                <strong>RGB Sensor-Based Grain Color Sorting</strong>
+                                <p>Low-cost RGB sensors achieve 85-92% accuracy for grain classification; applicable
+                                    to tea leaves with calibration adjustments.</p>
+                            </div>
+                        </div>
+                        <div class="lit-entry">
+                            <span class="lit-year">2020</span>
+                            <div>
+                                <strong>Machine Vision in Tea Quality Grading</strong>
+                                <p>CNN-based vision systems outperform human graders (95% vs 82%) but require
+                                    significant compute; edge-optimized models are viable.</p>
+                            </div>
+                        </div>
+                        <div class="lit-entry">
+                            <span class="lit-year">2021</span>
+                            <div>
+                                <strong>Conveyor Belt Ejection Mechanisms</strong>
+                                <p>Air-jet ejectors with &lt;5ms response time achieve &gt;98% ejection accuracy at
+                                    conveyor speeds up to 1.5 m/s.</p>
+                            </div>
+                        </div>
+                        <div class="lit-entry">
+                            <span class="lit-year">2022</span>
+                            <div>
+                                <strong>Optical Sorting in Food Industry</strong>
+                                <p>Near-infrared and visible-spectrum sensors combined provide better discrimination
+                                    of tea grades than single-spectrum alone.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Middle Column -->
+            <div class="column">
+                <section class="poster-section section-accent-gold">
+                    <h3 class="section-title">Design Criteria & Constraints</h3>
+                    <div class="section-content">
+                        <table class="criteria-table">
+                            <thead>
+                                <tr>
+                                    <th>Criterion</th>
+                                    <th>Target Specification</th>
+                                    <th>Priority</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Accuracy</td>
+                                    <td>&ge; 90% color classification</td>
+                                    <td><span class="priority-critical">Critical</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Throughput</td>
+                                    <td>&ge; 500 g/min processing rate</td>
+                                    <td><span class="priority-critical">Critical</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Cost</td>
+                                    <td>Prototype &lt; $800 | Production &lt; $5,000</td>
+                                    <td><span class="priority-high">High</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Color Grades</td>
+                                    <td>Minimum 4 distinct categories</td>
+                                    <td><span class="priority-high">High</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Response Time</td>
+                                    <td>Ejection latency &lt; 10 ms</td>
+                                    <td><span class="priority-high">High</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Footprint</td>
+                                    <td>Machine footprint &le; 1.2m x 0.5m</td>
+                                    <td><span class="priority-medium">Medium</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Safety</td>
+                                    <td>Food-safe materials; IP54 rating</td>
+                                    <td><span class="priority-critical">Critical</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Usability</td>
+                                    <td>Operable after 1-hour training</td>
+                                    <td><span class="priority-medium">Medium</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="poster-section prototype-section">
+                    <h3 class="section-title">Prototype</h3>
+                    <div class="section-content">
+                        <figure class="central-figure">
+                            <img src="images/TeaColorSeparatorMachine.png" alt="Tea Color Separator Machine Prototype"
+                                class="prototype-image">
+                            <figcaption>Figure 1: Tea Color Separator Machine prototype featuring conveyor-based
+                                sorting with RGB sensor array and air-jet ejection system.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <section class="poster-section section-accent-brown">
+                    <h3 class="section-title">Results & Discussion</h3>
+                    <div class="section-content">
+                        <div class="result-item result-success">
+                            <h4>Accuracy Target Met</h4>
+                            <p>92.5% overall accuracy exceeds 90% requirement; Grade C (Broken Pekoe) is most
+                                challenging due to color overlap with Grade D.</p>
+                        </div>
+                        <div class="result-item result-success">
+                            <h4>Throughput Exceeded</h4>
+                            <p>620 g/min achieved at 1.2 m/s belt speed with optimized vibratory feeder -- 24%
+                                above target.</p>
+                        </div>
+                        <div class="result-item result-warning">
+                            <h4>Lighting Sensitivity</h4>
+                            <p>Ambient light interference required an enclosed sensor hood; calibration needed when
+                                changing tea origin/batch.</p>
+                        </div>
+                        <div class="result-item result-success">
+                            <h4>Cost Within Budget</h4>
+                            <p>Final prototype cost $742, staying within the $800 budget with room for sensor
+                                upgrades in v2.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="column">
+                <section class="poster-section section-accent-gold">
+                    <h3 class="section-title">Design Solution</h3>
+                    <div class="section-content text-large">
+                        <h4 class="subsection-title">System Components</h4>
+                        <ul class="component-list">
+                            <li><strong>Hopper & Feeder:</strong> Vibratory spreader creates monolayer of tea
+                                leaves for single-item sensing.</li>
+                            <li><strong>Conveyor Belt:</strong> Adjustable-speed (0.5-2 m/s) belt transports leaves
+                                through the sensor zone.</li>
+                            <li><strong>Sensing System:</strong> TCS3200 RGB color sensor array with white LED
+                                illumination, calibrated to 4 tea grade spectra.</li>
+                            <li><strong>Control Unit:</strong> Arduino Mega 2560 microcontroller; real-time sensor
+                                polling at 100Hz.</li>
+                            <li><strong>Air-Jet Ejector:</strong> PWM-driven solenoid valves for &lt;8ms latency
+                                ejection into designated bins.</li>
+                        </ul>
+
+                        <h4 class="subsection-title">Grade Classification</h4>
+                        <div class="grade-cards">
+                            <div class="grade-card grade-a">
+                                <span class="grade-label">Grade A</span>
+                                <span class="grade-name">Golden Tips</span>
+                            </div>
+                            <div class="grade-card grade-b">
+                                <span class="grade-label">Grade B</span>
+                                <span class="grade-name">Orange Pekoe</span>
+                            </div>
+                            <div class="grade-card grade-c">
+                                <span class="grade-label">Grade C</span>
+                                <span class="grade-name">Broken Pekoe</span>
+                            </div>
+                            <div class="grade-card grade-d">
+                                <span class="grade-label">Grade D</span>
+                                <span class="grade-name">Dust / Fines</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="poster-section">
+                    <h3 class="section-title">System Flowchart</h3>
+                    <div class="section-content flowchart-container">
+                        <div class="mermaid">
+                            graph TD
+                            A["Mixed Tea Hopper"] -->|Feeds| B["Vibratory Spreader"]
+                            B --> C["Conveyor Belt"]
+                            C --> D{"RGB Sensor Array"}
+
+                            D -->|Color Data| E["Arduino Mega 2560"]
+
+                            E -->|Grade A| F["Bin 1: Golden Tips"]
+                            E -->|Grade B| G["Bin 2: Orange Pekoe"]
+                            E -->|Grade C| H["Bin 3: Broken Pekoe"]
+                            E -->|Grade D| I["Bin 4: Dust/Fines"]
+
+                            style A fill:#f5f0e6,stroke:#5c3a1e,stroke-width:2px
+                            style D fill:#e8f0e0,stroke:#2d5016,stroke-width:2px
+                            style E fill:#fdf3e0,stroke:#c8973e,stroke-width:2px
+                            style F fill:#daa520,stroke:#8b6914,color:#fff
+                            style G fill:#cd853f,stroke:#8b5a2b,color:#fff
+                            style H fill:#8b4513,stroke:#5c3a1e,color:#fff
+                            style I fill:#a0a0a0,stroke:#555,color:#fff
+                        </div>
+                    </div>
+                </section>
+
+                <section class="poster-section conclusion-section">
+                    <h3 class="section-title">Conclusion & Future Work</h3>
+                    <div class="section-content">
+                        <div class="conclusion-points">
+                            <ol class="conclusion-list">
+                                <li>Successfully designed and prototyped an automated tea color separator achieving
+                                    <strong>92.5% accuracy</strong>.
+                                </li>
+                                <li>Prototype demonstrates viability of low-cost optical sorting for small and
+                                    mid-scale tea producers.</li>
+                                <li>All primary design criteria met; throughput and cost targets exceeded
+                                    expectations.</li>
+                            </ol>
+                        </div>
+                        <h4 class="subsection-title">Future Improvements</h4>
+                        <ul class="future-list">
+                            <li>NIR sensor integration for moisture sensing</li>
+                            <li>ML-based adaptive calibration</li>
+                            <li>Multi-lane parallel processing</li>
+                            <li>IoT dashboard for real-time monitoring</li>
+                            <li>Reject-bin weight sensors for feedback control</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script>
+        function scalePoster() {
+            const posterWidth = 1189; // mm
+            const posterHeight = 841; // mm
+            const mmToPx = 3.7795;
+            const pxWidth = posterWidth * mmToPx;
+            const pxHeight = posterHeight * mmToPx;
+
+            const scaleX = window.innerWidth / pxWidth;
+            const scaleY = window.innerHeight / pxHeight;
+            const scale = Math.min(scaleX, scaleY);
+
+            document.body.style.setProperty('--scale-factor', scale);
+            document.documentElement.style.height = (pxHeight * scale) + 'px';
+        }
+        scalePoster();
+        window.addEventListener('resize', scalePoster);
+    </script>
+</body>
+
+</html>
